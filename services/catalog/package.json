@@ -1,0 +1,16 @@
+{
+  "name": "posture-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Security check and category reference data service.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "fastify": "^4.28.0"
+  }
+}

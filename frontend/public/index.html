@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Posture — web security posture scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark"></span>
+      <span class="name">Posture</span>
+      <span class="tag">web security posture scanner</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-link is-active" data-view="scan">Scan</button>
+      <button class="nav-link" data-view="reference">Reference</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Scan view -->
+    <section id="view-scan" class="view">
+      <div class="panel">
+        <h1>Scan a site</h1>
+        <p class="lead">Assess the security posture of a public website: TLS, HTTP security headers, cookies, CORS, and information disclosure. Checks are passive — responses are read, no requests are crafted to exploit the target.</p>
+        <div class="field">
+          <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com" />
+          <button id="scan" class="btn">Scan</button>
+        </div>
+        <label class="ack">
+          <input id="ack" type="checkbox" />
+          <span>I am authorized to test this site.</span>
+        </label>
+        <p id="message" class="message" hidden></p>
+      </div>
+
+      <div id="report" class="report" hidden></div>
+
+      <div class="panel recent">
+        <h2>Recent scans</h2>
+        <div id="recent" class="recent-list"><p class="muted">No scans yet.</p></div>
+      </div>
+    </section>
+
+    <!-- Reference view -->
+    <section id="view-reference" class="view" hidden>
+      <div class="panel">
+        <h1>Reference</h1>
+        <p class="lead">The risk taxonomy behind the report: the OWASP Top 10:2025 and common cloud and infrastructure exposures, with remediation guidance.</p>
+        <div id="catalog" class="catalog"><p class="muted">Loading…</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Passive assessment only. Findings indicate posture, not a guarantee of safety.</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

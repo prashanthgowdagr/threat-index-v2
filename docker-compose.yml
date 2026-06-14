@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: posture
+      POSTGRES_PASSWORD: posture
+      POSTGRES_DB: posture
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U posture"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  catalog:
+    build: ./services/catalog
+    restart: unless-stopped
+
+  scanner:
+    build: ./services/scanner
+    restart: unless-stopped
+
+  history:
+    build: ./services/history
+    environment:
+      DATABASE_URL: postgres://posture:posture@postgres:5432/posture
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  gateway:
+    build: ./services/gateway
+    environment:
+      SCANNER_URL: http://scanner:8080
+      CATALOG_URL: http://catalog:8080
+      HISTORY_URL: http://history:8080
+    depends_on:
+      - scanner
+      - catalog
+      - history
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - gateway
+    restart: unless-stopped
+
+volumes:
+  pgdata:

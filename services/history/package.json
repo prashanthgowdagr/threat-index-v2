@@ -1,0 +1,17 @@
+{
+  "name": "posture-history",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scan report persistence service.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "fastify": "^4.28.0",
+    "pg": "^8.12.0"
+  }
+}
